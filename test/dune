@@ -1,4 +1,0 @@
-(tests
- (names test_my_rv32 test_components)
- (libraries my_rv32 hardcaml)
- (deps (glob_files *.hex)))

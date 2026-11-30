@@ -1,11 +1,4 @@
-# Dune
-_build/
-
-# Opam
-_opam/
-
-# OCaml tooling
-.merlin
-*.install
-
-test/top.v
+# Verilog simulation and synthesis outputs
+build/
+*.vcd
+*.fst
