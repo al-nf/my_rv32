@@ -91,8 +91,8 @@ end) = struct
     let hdu_out = Hdu.Make.create _scope { Hdu.Make.I.
       id_ex_mem_rd = id_ex_mem_rd_w;
       id_ex_rd = id_ex_rd_w;
-      if_id_rs1 = select if_id_out.instr 19 15;
-      if_id_rs2 = select if_id_out.instr 24 20;
+      if_id_rs1 = id_out.rs1;
+      if_id_rs2 = id_out.rs2;
     } in
 
     let imm_sel =

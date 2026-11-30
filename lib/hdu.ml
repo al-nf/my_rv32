@@ -18,7 +18,7 @@ module Make = struct
   end
 
   let create _scope (i: _ I.t) = {
-    O.stall = i.id_ex_mem_rd &:
+    O.stall = i.id_ex_mem_rd &: (i.id_ex_rd <>:. 0) &:
     ((i.id_ex_rd ==: i.if_id_rs1) |: (i.id_ex_rd ==: i.if_id_rs2))
   };
 

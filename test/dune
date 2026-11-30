@@ -1,4 +1,4 @@
-(test
- (name test_my_rv32)
- (libraries my_rv32 hardcaml_waveterm)
+(tests
+ (names test_my_rv32 test_components)
+ (libraries my_rv32 hardcaml)
  (deps (glob_files *.hex)))

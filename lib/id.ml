@@ -45,8 +45,10 @@ module Make = struct
     let is_auipc = is 0b0010111 in
     let is_shift_imm = is_i_alu &: (funct3 ==:. 0b101) in
     {
-      O.rs1 = select i.instr 19 15;
-      O.rs2 = select i.instr 24 20;
+      O.rs1 = mux2 (is_r_type |: is_i_alu |: is_load |: is_store |: is_branch |: is_jalr)
+        (select i.instr 19 15) (zero 5);
+      O.rs2 = mux2 (is_r_type |: is_store |: is_branch)
+        (select i.instr 24 20) (zero 5);
       O.rd = select i.instr 11 7;
       O.funct3 = funct3;
       O.opcode = opcode;

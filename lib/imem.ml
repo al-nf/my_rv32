@@ -20,16 +20,10 @@ end) = struct
   end
 
   let load_program () =
-    let ic = open_in program_file in
-    let acc = ref [] in
-    (try
-      while true do
-        let line = String.trim (input_line ic) in
-        if line <> "" then acc := line :: !acc
-      done
-    with End_of_file -> ());
-    close_in ic;
-    let words = List.rev !acc in
+    if size <= 0 then invalid_arg "Imem: size must be positive";
+    let words = Program.load program_file in
+    if List.length words > size then
+      invalid_arg "Imem: program exceeds configured memory size";
     let nop = "00000013" in
     let padded =
       if List.length words >= size then words
@@ -40,5 +34,12 @@ end) = struct
   let create _scope (i: _ I.t) =
     let program = load_program () in
     let word_address = select i.address 31 2 in
-    { O.data_out = mux word_address (Array.to_list program) }
+    let data =
+      match Array.to_list program with
+      | [word] -> word
+      | words -> mux word_address words
+    in
+    let in_range = word_address <: of_int ~width:30 size in
+    { O.data_out = mux2 in_range
+        data (of_string "32'h00000013") }
 end

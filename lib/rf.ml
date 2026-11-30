@@ -32,7 +32,8 @@ module Make = struct
       ~read_addresses:[| i.rs1; i.rs2 |]
     in
     let bypass rs raw =
-      mux2 (write_enable &: (rs ==: i.rd)) i.data_in raw
+      mux2 (rs ==:. 0) (zero 32)
+        (mux2 (write_enable &: (rs ==: i.rd)) i.data_in raw)
     in
     { O.data_out1 = bypass i.rs1 regs.(0);
       O.data_out2 = bypass i.rs2 regs.(1);

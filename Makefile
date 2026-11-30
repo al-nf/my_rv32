@@ -1,4 +1,4 @@
-OPAM_ENV  := $(shell opam env --switch=default 2>/dev/null)
+OPAM_ENV  := $(shell opam env 2>/dev/null)
 
 BREW_ZLIB := $(shell brew --prefix zlib 2>/dev/null)
 ifneq ($(BREW_ZLIB),)

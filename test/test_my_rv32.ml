@@ -1,17 +1,9 @@
 open Hardcaml
 open My_rv32
 
-let count_lines path =
-  let ic = open_in path in
-  let n = ref 0 in
-  (try
-    while true do
-      let line = String.trim (input_line ic) in
-        if line <> "" then incr n
-    done
-  with End_of_file -> ());
-  close_in ic;
-  max 1 !n
+let count_lines path = max 1 (List.length (Program.load path))
+
+let failures = ref 0
 
 let run ~label ~program_file ~cycles ~expected =
   let module T = Top.Make(struct
@@ -43,7 +35,8 @@ let run ~label ~program_file ~cycles ~expected =
     if got <> want then begin
       Printf.printf "[%s] FAIL x%d: got 0x%08x, expected 0x%08x\n"
         label r got want;
-      ok := false
+      ok := false;
+      incr failures
     end) expected;
   if !ok then Printf.printf "[%s] PASS\n" label
 
@@ -132,4 +125,12 @@ let () =
         6,  20;
         10, 0;
         11, 0;
-      ]
+      ];
+  run ~label:"pipeline-hazards"
+      ~program_file:"program_hazards.hex"
+      ~cycles:100
+      ~expected:[
+        0, 0; 1, 42; 2, 1; 3, 42; 4, 43; 5, 43;
+        6, 7; 7, 42; 8, 42; 9, 0; 10, 9;
+      ];
+  if !failures <> 0 then failwith (Printf.sprintf "%d register checks failed" !failures)

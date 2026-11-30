@@ -9,18 +9,13 @@
 
 (authors "Alan Fung <alankjfung@gmail.com>")
 
-(maintainers "Maintainer Name <maintainer@example.com>")
-
-(license LICENSE)
-
-(documentation https://url/to/documentation)
+(maintainers "Alan Fung <alankjfung@gmail.com>")
 
 (package
  (name my_rv32)
- (synopsis "A short synopsis")
- (description "A longer description")
- (depends ocaml)
- (tags
-  ("add topics" "to describe" your project)))
+ (synopsis "A pipelined RV32 processor built with Hardcaml")
+ (description "An educational five-stage RV32 processor with forwarding and hazard detection.")
+ (depends (ocaml (>= 4.13)) base hardcaml ppx_jane ppx_hardcaml)
+ (tags (riscv hardcaml hardware)))
 
 ; See the complete stanza docs at https://dune.readthedocs.io/en/stable/reference/dune-project/index.html

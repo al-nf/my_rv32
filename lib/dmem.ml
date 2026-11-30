@@ -20,14 +20,21 @@ module Make (Config: sig val size: int end) = struct
   end
 
   let create _scope (i: _ I.t) =
-    let _ = i.mem_rd in
+    if size <= 0 then invalid_arg "Dmem: size must be positive";
     let spec = Reg_spec.create ~clock:i.clk () in
-    let addr = select i.address 11 2 in
+    let addr = select i.address 31 2 in
     let cells =
       Array.init size (fun idx ->
         let hit = addr ==:. idx in
         let en  = i.mem_wr &: hit in
         reg_fb spec ~enable:en ~width:32 ~f:(fun _ -> i.data_in))
     in
-    { O.data_out = mux addr (Array.to_list cells) }
+    let data =
+      match Array.to_list cells with
+      | [cell] -> cell
+      | cells -> mux addr cells
+    in
+    let in_range = addr <: of_int ~width:30 size in
+    { O.data_out = mux2 (i.mem_rd &: in_range)
+        data (zero 32) }
 end
